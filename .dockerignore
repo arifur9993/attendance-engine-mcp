@@ -1,0 +1,17 @@
+# Keep the build context small + reproducible.
+.git
+.github
+.changeset
+.vscode
+node_modules
+dist
+test
+docs
+*.md
+*.svg
+LICENSE
+.gitignore
+.editorconfig
+.nvmrc
+.npmrc
+vitest.config.ts
