@@ -1,0 +1,20 @@
+name: Feature request
+description: Propose a new tool, resource, prompt, or capability.
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scope: this server is a thin AI-agent surface over `@attendance-engine/core`. Logic
+        changes belong in the engine repo; this repo owns MCP shape, tool ergonomics,
+        prompts, and host integration.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed tool / resource / prompt

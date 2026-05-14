@@ -1,0 +1,82 @@
+{
+  "name": "@attendance-engine/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server giving AI agents tools for workforce attendance, overtime, overnight handling, rosters, and wage-and-hour compliance via @attendance-engine/core.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "attendance",
+    "workforce",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "anthropic",
+    "openai",
+    "hr",
+    "payroll",
+    "wage-and-hour",
+    "compliance",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Md. Arifur Rahman <arifur.rahman210@gmail.com>",
+  "homepage": "https://github.com/arifur9993/attendance-engine-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/arifur9993/attendance-engine-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifur9993/attendance-engine-mcp.git"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "attendance-engine-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "tsup",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsup --watch",
+    "start": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "zod": "^3.23.8"
+  },
+  "peerDependencies": {
+    "@attendance-engine/core": ">=0.4.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@attendance-engine/core": "^0.4.0",
+    "@types/node": "^20.16.13",
+    "@vitest/coverage-v8": "^2.1.4",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

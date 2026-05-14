@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+        "attendance-engine": {
+            "command": "node",
+            "args": [
+                "/Users/user/Documents/Projects/docker-server/data_backend/webroot/development/attendance-engine-mcp/dist/cli.js"
+            ]
+        }
+    }
+}
