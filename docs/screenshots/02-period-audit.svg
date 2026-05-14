@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="Demo: monthly wage-and-hour audit across 22 days, rolling up premium hours and high-risk days.">
+  <style>
+    .bg { fill: #0b0f15; }
+    .panel { fill: #1a2230; }
+    .toolcard { fill: #1f3043; stroke: #2e6fb0; stroke-width: 1; }
+    .label { fill: #8a99b3; font: 600 12px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 1px; }
+    .title { fill: #f0f4fa; font: 700 22px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+    .sub { fill: #5e6677; font: 500 13px -apple-system,sans-serif; }
+    .prompt { fill: #d8dde6; font: 500 15px -apple-system,sans-serif; }
+    .code { fill: #d8dde6; font: 13px ui-monospace,Menlo,monospace; }
+    .answer { fill: #e3e8f0; font: 14.5px -apple-system,sans-serif; }
+    .ok { fill: #74c69d; font: 700 14.5px -apple-system,sans-serif; }
+    .warn { fill: #f4a261; font: 700 14.5px -apple-system,sans-serif; }
+    .key { fill: #74b9ff; font: 700 13px ui-monospace,Menlo,monospace; }
+    .num { fill: #ffd166; font: 700 14.5px ui-monospace,Menlo,monospace; }
+    .accent { fill: #e76f51; }
+    .chipL { fill: #1e2a3a; stroke: #74c69d; stroke-width: 1; }
+    .chipM { fill: #2a2a1e; stroke: #f4a261; stroke-width: 1; }
+    .chipH { fill: #2a1e1e; stroke: #e76f51; stroke-width: 1; }
+    .chiptext { font: 600 12px ui-monospace,Menlo,monospace; }
+  </style>
+  <rect width="1100" height="540" class="bg"/>
+  <text x="40" y="46" class="title"><tspan class="accent">📊</tspan>  attendance-engine MCP</text>
+  <text x="1060" y="46" class="sub" text-anchor="end">scenario 2 of 5 · pay-period audit</text>
+  <text x="40" y="74" class="sub">Monthly pre-payroll triage · per-day analysis rolled up into one report</text>
+
+  <rect x="40" y="100" width="1020" height="68" rx="14" class="panel"/>
+  <text x="62" y="124" class="label">YOU</text>
+  <text x="62" y="152" class="prompt">"Audit June 2026 for employee EMP-007 under California. 22 working days of punches attached."</text>
+
+  <rect x="40" y="188" width="1020" height="68" rx="10" class="toolcard"/>
+  <text x="62" y="212" class="label" style="fill:#74c69d">TOOL CALL</text>
+  <text x="62" y="234" class="key">audit_period_compliance <tspan class="code">  employeeId: <tspan style="fill:#ffd166">"EMP-007"</tspan>   jurisdiction: <tspan style="fill:#ffd166">"CA"</tspan>   days: [22 entries]</tspan></text>
+
+  <rect x="40" y="276" width="1020" height="230" rx="14" class="panel"/>
+  <text x="62" y="300" class="label">CLAUDE · summary</text>
+  <text x="62" y="328" class="answer">Worked: <tspan class="num">178.5 h</tspan>   Overtime: <tspan class="num">7.25 h</tspan>   Meal premiums owed: <tspan class="num">3 h</tspan>   Rest premiums: <tspan class="ok">0</tspan></text>
+
+  <text x="62" y="364" class="label">PRESUMPTION RISK</text>
+  <rect x="62" y="378" width="100" height="28" rx="6" class="chipL"/>
+  <text x="112" y="397" text-anchor="middle" class="chiptext" style="fill:#74c69d">low: 17</text>
+  <rect x="172" y="378" width="120" height="28" rx="6" class="chipM"/>
+  <text x="232" y="397" text-anchor="middle" class="chiptext" style="fill:#f4a261">medium: 2</text>
+  <rect x="302" y="378" width="110" height="28" rx="6" class="chipH"/>
+  <text x="357" y="397" text-anchor="middle" class="chiptext" style="fill:#e76f51">high: 3</text>
+
+  <text x="62" y="438" class="label">HIGH-RISK DAYS — review before payroll</text>
+  <text x="62" y="462" class="answer">→ <tspan class="warn">June 4</tspan>, <tspan class="warn">June 12</tspan>, <tspan class="warn">June 22</tspan> — all late meals (started past the 5th hour).</text>
+  <text x="62" y="486" class="answer">→ June 17 flagged for <tspan class="warn">round-number bias</tspan> (manual entry suspected — verify source).</text>
+</svg>

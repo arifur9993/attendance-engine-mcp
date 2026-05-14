@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="Demo: AI agent correctly handles a 22:00-06:00 overnight shift and California meal break compliance.">
+  <style>
+    .bg { fill: #0b0f15; }
+    .panel { fill: #1a2230; }
+    .toolcard { fill: #1f3043; stroke: #2e6fb0; stroke-width: 1; }
+    .label { fill: #8a99b3; font: 600 12px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 1px; }
+    .title { fill: #f0f4fa; font: 700 22px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+    .sub { fill: #5e6677; font: 500 13px -apple-system,sans-serif; }
+    .prompt { fill: #d8dde6; font: 500 15px -apple-system,sans-serif; }
+    .code { fill: #d8dde6; font: 13px ui-monospace,Menlo,monospace; }
+    .answer { fill: #e3e8f0; font: 14.5px -apple-system,sans-serif; }
+    .ok { fill: #74c69d; font: 700 14.5px -apple-system,sans-serif; }
+    .key { fill: #74b9ff; font: 700 13px ui-monospace,Menlo,monospace; }
+    .num { fill: #ffd166; font: 700 14.5px ui-monospace,Menlo,monospace; }
+    .accent { fill: #e76f51; }
+  </style>
+  <rect width="1100" height="540" class="bg"/>
+  <text x="40" y="46" class="title"><tspan class="accent">⏱</tspan>  attendance-engine MCP</text>
+  <text x="1060" y="46" class="sub" text-anchor="end">scenario 1 of 5 · night-shift compliance</text>
+  <text x="40" y="74" class="sub">Claude Desktop · tools called automatically · all answers deterministic</text>
+
+  <rect x="40" y="100" width="1020" height="86" rx="14" class="panel"/>
+  <text x="62" y="124" class="label">YOU</text>
+  <text x="62" y="152" class="prompt">"Sara was on the 22:00→06:00 night shift on June 1st in Dhaka (+06:00). Punches: 21:54, 02:00,</text>
+  <text x="62" y="172" class="prompt">02:30, 06:18. Apply California rules. Did she get her meal break? Any overtime?"</text>
+
+  <rect x="40" y="206" width="1020" height="78" rx="10" class="toolcard"/>
+  <text x="62" y="230" class="label" style="fill:#74c69d">TOOL CALL</text>
+  <text x="62" y="252" class="key">evaluate_break_compliance</text>
+  <text x="62" y="272" class="code">jurisdiction: <tspan style="fill:#ffd166">"CA"</tspan>   policy.pairing: <tspan style="fill:#ffd166">"in-out-pairs"</tspan>   midnightCutover: <tspan style="fill:#ffd166">"shift-anchored"</tspan></text>
+
+  <rect x="40" y="304" width="1020" height="200" rx="14" class="panel"/>
+  <text x="62" y="328" class="label">CLAUDE</text>
+  <text x="62" y="356" class="answer">Sara worked <tspan class="num">7h 54m</tspan> on her June 1 duty date. Clock-out at 06:18 on June 2 is correctly</text>
+  <text x="62" y="378" class="answer">attributed to this duty — <tspan class="ok">spansMidnight: true</tspan>.</text>
+  <text x="62" y="408" class="answer">Meal: started at the <tspan class="num">4-hour</tspan> mark for <tspan class="num">30 min</tspan>. <tspan class="ok">Compliant under California's "before the end of the 5th hour"</tspan> rule.</text>
+  <text x="62" y="436" class="answer">Overtime: <tspan class="num">+18 min</tspan> past schedule (06:00 → 06:18).</text>
+  <text x="62" y="464" class="answer">Premiums owed: <tspan class="num">0</tspan>. Presumption risk: <tspan class="ok">low</tspan>.</text>
+  <text x="62" y="492" class="sub">Same query → same answer, every time. Engine is pure; 100% test coverage.</text>
+</svg>

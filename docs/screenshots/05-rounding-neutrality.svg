@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="Demo: exact vs rounded worked-minutes view — proving California rounding neutrality.">
+  <style>
+    .bg { fill: #0b0f15; }
+    .panel { fill: #1a2230; }
+    .toolcard { fill: #1f3043; stroke: #2e6fb0; stroke-width: 1; }
+    .label { fill: #8a99b3; font: 600 12px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 1px; }
+    .title { fill: #f0f4fa; font: 700 22px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+    .sub { fill: #5e6677; font: 500 13px -apple-system,sans-serif; }
+    .prompt { fill: #d8dde6; font: 500 15px -apple-system,sans-serif; }
+    .code { fill: #d8dde6; font: 13px ui-monospace,Menlo,monospace; }
+    .answer { fill: #e3e8f0; font: 14.5px -apple-system,sans-serif; }
+    .ok { fill: #74c69d; font: 700 14.5px -apple-system,sans-serif; }
+    .warn { fill: #f4a261; font: 700 14.5px -apple-system,sans-serif; }
+    .key { fill: #74b9ff; font: 700 13px ui-monospace,Menlo,monospace; }
+    .num { fill: #ffd166; font: 700 22px ui-monospace,Menlo,monospace; }
+    .lbl { fill: #8a99b3; font: 600 12px ui-monospace,Menlo,monospace; letter-spacing: 1px; }
+    .colorExact { fill: #15202d; stroke: #74c69d; stroke-width: 1.5; }
+    .colorRound { fill: #15202d; stroke: #f4a261; stroke-width: 1.5; }
+    .accent { fill: #e76f51; }
+  </style>
+  <rect width="1100" height="540" class="bg"/>
+  <text x="40" y="46" class="title"><tspan class="accent">⚖️</tspan>  attendance-engine MCP</text>
+  <text x="1060" y="46" class="sub" text-anchor="end">scenario 5 of 5 · rounding-neutrality view</text>
+  <text x="40" y="74" class="sub">Keep both views · prove neutrality across the population (Donohue v. AMN · Camp v. Home Depot)</text>
+
+  <rect x="40" y="100" width="1020" height="76" rx="14" class="panel"/>
+  <text x="62" y="124" class="label">YOU</text>
+  <text x="62" y="152" class="prompt">"Apply 15-minute rounding (round down) to these punches: 08:57 and 18:04 on 2026-06-01 (+06:00).</text>
+  <text x="62" y="172" class="prompt">Show me exact vs rounded side by side. Does this favor the employer?"</text>
+
+  <rect x="40" y="194" width="1020" height="60" rx="10" class="toolcard"/>
+  <text x="62" y="218" class="label" style="fill:#74c69d">TOOL CALL</text>
+  <text x="62" y="238" class="key">apply_rounding <tspan class="code">  rounding: { unit: <tspan style="fill:#ffd166">15</tspan>, mode: <tspan style="fill:#ffd166">"down"</tspan> }</tspan></text>
+
+  <rect x="40"  y="278" width="500" height="160" rx="14" class="colorExact"/>
+  <text x="62"  y="302" class="lbl" style="fill:#74c69d">EXACT · TO THE MINUTE</text>
+  <text x="62"  y="350" class="num" style="fill:#74c69d">547 <tspan style="font-size:14px;fill:#a3b1c6">worked min</tspan></text>
+  <text x="62"  y="386" class="num" style="fill:#74c69d">4   <tspan style="font-size:14px;fill:#a3b1c6">OT min</tspan></text>
+  <text x="62"  y="418" class="answer">0 late · 0 early-out</text>
+
+  <rect x="560" y="278" width="500" height="160" rx="14" class="colorRound"/>
+  <text x="582" y="302" class="lbl" style="fill:#f4a261">ROUNDED · 15-MIN · DOWN</text>
+  <text x="582" y="350" class="num" style="fill:#f4a261">540 <tspan style="font-size:14px;fill:#a3b1c6">worked min</tspan></text>
+  <text x="582" y="386" class="num" style="fill:#f4a261">0   <tspan style="font-size:14px;fill:#a3b1c6">OT min</tspan></text>
+  <text x="582" y="418" class="answer">0 late · 0 early-out</text>
+
+  <rect x="40" y="454" width="1020" height="56" rx="14" class="panel"/>
+  <text x="62" y="478" class="label">CLAUDE · neutrality check</text>
+  <text x="62" y="498" class="answer">This single day rounds <tspan class="warn">7 worked min</tspan> and <tspan class="warn">4 OT min</tspan> away from the employee → favors the employer. Audit the full population before adopting.</text>
+</svg>

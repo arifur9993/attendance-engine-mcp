@@ -142,11 +142,11 @@ The server speaks JSON-RPC over stdin/stdout — that's the whole contract.
 
 ## 🎬 See it in action
 
-> **🖼️ Screenshots & GIFs live in [`docs/screenshots/`](docs/screenshots/).** Capture instructions in [`docs/screenshots/README.md`](docs/screenshots/README.md). Once captured, they replace the placeholders below.
+> **🖼️ Scenario cards below are publish-ready SVG mockups** (render inline on GitHub, npm, LinkedIn). Real-product screenshots can replace them when you capture them — see [`docs/screenshots/README.md`](docs/screenshots/README.md).
 
 ### Scenario 1 — Did the night-shift nurse get her meal break?
 
-![night-shift compliance demo](docs/screenshots/01-night-shift-compliance.png)
+![night-shift compliance demo](docs/screenshots/01-night-shift-compliance.svg)
 
 > **You:** *"Sara was on the 22:00→06:00 shift on June 1st. Punches: 21:54, 02:00, 02:30, 06:18. Apply California rules."*
 >
@@ -154,7 +154,7 @@ The server speaks JSON-RPC over stdin/stdout — that's the whole contract.
 
 ### Scenario 2 — Find every late-meal day this month
 
-![multi-day audit demo](docs/screenshots/02-period-audit.png)
+![multi-day audit demo](docs/screenshots/02-period-audit.svg)
 
 > **You:** *"Run an `audit_period_compliance` for employee EMP-007 across June 2026. Here are 30 days of punches and shifts. Use California."*
 >
@@ -162,7 +162,7 @@ The server speaks JSON-RPC over stdin/stdout — that's the whole contract.
 
 ### Scenario 3 — Are these punches even usable?
 
-![diagnose punches demo](docs/screenshots/03-diagnose-punches.png)
+![diagnose punches demo](docs/screenshots/03-diagnose-punches.svg)
 
 > **You:** *"I have punches 09:00, 13:00, 14:00 for June 1st. Can I trust these?"*
 >
@@ -170,7 +170,7 @@ The server speaks JSON-RPC over stdin/stdout — that's the whole contract.
 
 ### Scenario 4 — Plan a 4-on-4-off roster for next month
 
-![roster demo](docs/screenshots/04-roster.png)
+![roster demo](docs/screenshots/04-roster.svg)
 
 > **You:** *"Build me a 4-on-4-off roster for July 2026."*
 >

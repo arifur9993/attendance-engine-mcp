@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="Demo: pre-flight triage of raw punches — recommendation reject when count is odd.">
+  <style>
+    .bg { fill: #0b0f15; }
+    .panel { fill: #1a2230; }
+    .toolcard { fill: #1f3043; stroke: #2e6fb0; stroke-width: 1; }
+    .label { fill: #8a99b3; font: 600 12px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 1px; }
+    .title { fill: #f0f4fa; font: 700 22px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+    .sub { fill: #5e6677; font: 500 13px -apple-system,sans-serif; }
+    .prompt { fill: #d8dde6; font: 500 15px -apple-system,sans-serif; }
+    .code { fill: #d8dde6; font: 13px ui-monospace,Menlo,monospace; }
+    .answer { fill: #e3e8f0; font: 14.5px -apple-system,sans-serif; }
+    .warn { fill: #f4a261; font: 700 14.5px -apple-system,sans-serif; }
+    .bad { fill: #e76f51; font: 700 14.5px -apple-system,sans-serif; }
+    .key { fill: #74b9ff; font: 700 13px ui-monospace,Menlo,monospace; }
+    .num { fill: #ffd166; font: 700 14.5px ui-monospace,Menlo,monospace; }
+    .accent { fill: #e76f51; }
+    .verdictBox { fill: #2a1212; stroke: #e76f51; stroke-width: 2; }
+    .verdictText { fill: #e76f51; font: 800 26px ui-monospace,Menlo,monospace; letter-spacing: 2px; }
+  </style>
+  <rect width="1100" height="540" class="bg"/>
+  <text x="40" y="46" class="title"><tspan class="accent">🚦</tspan>  attendance-engine MCP</text>
+  <text x="1060" y="46" class="sub" text-anchor="end">scenario 3 of 5 · pre-flight punch triage</text>
+  <text x="40" y="74" class="sub">Catch bad device feeds before they corrupt your payroll</text>
+
+  <rect x="40" y="100" width="1020" height="80" rx="14" class="panel"/>
+  <text x="62" y="124" class="label">YOU</text>
+  <text x="62" y="152" class="prompt">"Quick gut check. Date 2026-06-01. Punches at <tspan class="num">09:00</tspan>, <tspan class="num">13:00</tspan>, <tspan class="num">14:00</tspan>.</text>
+  <text x="62" y="172" class="prompt">Should I trust these before resolving the timecard?"</text>
+
+  <rect x="40" y="200" width="1020" height="68" rx="10" class="toolcard"/>
+  <text x="62" y="224" class="label" style="fill:#74c69d">TOOL CALL</text>
+  <text x="62" y="246" class="key">diagnose_punches <tspan class="code">  date: <tspan style="fill:#ffd166">"2026-06-01"</tspan>   punches: [3 entries]</tspan></text>
+
+  <rect x="40" y="288" width="640" height="220" rx="14" class="panel"/>
+  <text x="62" y="312" class="label">CLAUDE</text>
+  <text x="62" y="340" class="answer">Count: <tspan class="num">3</tspan>   Segments: <tspan class="num">1</tspan>   Span: 09:00 → 14:00</text>
+  <text x="62" y="368" class="answer" style="font-weight:700;fill:#e76f51">Issues flagged:</text>
+  <text x="62" y="392" class="answer">• <tspan class="bad">Odd punch count</tspan> — at least one in or out missing.</text>
+  <text x="62" y="416" class="answer">• <tspan class="warn">Round-number bias</tspan> — every punch on a 5-min boundary,</text>
+  <text x="78" y="436" class="answer">   zero seconds. Likely manual entry, not a device read.</text>
+  <text x="62" y="476" class="sub">Worked-time would be a guess. Verify with the source before resolving.</text>
+
+  <rect x="710" y="288" width="350" height="220" rx="14" class="verdictBox"/>
+  <text x="885" y="364" class="label" style="fill:#e76f51" text-anchor="middle">RECOMMENDATION</text>
+  <text x="885" y="412" class="verdictText" text-anchor="middle">REJECT</text>
+  <text x="885" y="448" class="answer" text-anchor="middle">Don't trust this set —</text>
+  <text x="885" y="470" class="answer" text-anchor="middle">request correction first.</text>
+</svg>
